@@ -1,0 +1,9 @@
+sys.maxsize is not enough for compression if it's 32 bit
+--- pymemcache-4.0.0/pymemcache/test/test_serde.py.orig	2022-09-20 21:54:34.000000000 +0200
++++ pymemcache-4.0.0/pymemcache/test/test_serde.py	2026-02-21 09:46:05.754710829 +0100
+@@ -144,4 +144,4 @@ def test_compressed_complex(serde):
+ 
+     # test_subtype
+     # Subclass of a native type will be restored as the same type
+-    check(serde, CustomInt(sys.maxsize), FLAG_PICKLE | FLAG_COMPRESSED)
++    check(serde, CustomInt(2**64 - 1), FLAG_PICKLE | FLAG_COMPRESSED)
